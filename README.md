@@ -32,14 +32,37 @@ function doPost(e) {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
     var p = e.parameter || {};
 
-    sheet.appendRow([
-      p.timestamp || new Date().toISOString(),
-      p.name || '',
-      p.email || '',
-      p.whatsapp || '',
-      p.amount || '',
-      p.source || ''
-    ]);
+    var timestamp = p.timestamp || new Date().toISOString();
+    var name = p.name || '';
+    var email = p.email || '';
+    var whatsapp = p.whatsapp || '';
+    var amount = p.amount || '';
+    var source = p.source || '';
+
+    sheet.appendRow([timestamp, name, email, whatsapp, amount, source]);
+
+    // Optional email notification: set your email address to get notified on each submission.
+    var notifyTo = 'YOUR_EMAIL@example.com';
+    if (notifyTo && notifyTo !== 'YOUR_EMAIL@example.com') {
+      var subject = 'New contribution: ' + (name || 'Unknown') + (amount ? ' (' + amount + ')' : '');
+      var body = [
+        'New contribution received',
+        '',
+        'Name: ' + name,
+        'Email: ' + email,
+        'WhatsApp: ' + (whatsapp || 'Not provided'),
+        'Amount: ' + amount,
+        'Source: ' + source,
+        'Timestamp: ' + timestamp
+      ].join('\n');
+
+      MailApp.sendEmail({
+        to: notifyTo,
+        subject: subject,
+        body: body,
+        replyTo: email || undefined
+      });
+    }
 
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'ok' }))
@@ -59,7 +82,8 @@ function doGet() {
 }
 ```
 
-3. Click **Save**.
+3. Optional notification: set `notifyTo` to your email address. Apps Script will email you on each submission via `MailApp`.  
+4. Click **Save**.
 
 ### 3. Deploy as a Web App
 
