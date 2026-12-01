@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; upgrade-insecure-requests">
+  <title>Contribute | Alfadev</title>
+  <meta name="description" content="Support the Alfadev mission. Share your details to record your contribution.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="https://alfadev.in" aria-label="Alfadev home">
+      <span class="brand-mark">[</span>alfadev<span class="brand-mark">]</span>
+    </a>
+    <p class="header-tag">Community Contributions</p>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">// Time to Contribute</p>
+      <h1 id="hero-title">Built by passion.<br><span class="accent">Funded by community.</span></h1>
+      <p class="hero-copy">
+        Share your details so we can record your support and stay connected. Your information is kept private and used only for contribution communication.
+      </p>
+      <ul class="trust-row" aria-label="Trust points">
+        <li class="trust-item"><span class="trust-dot" aria-hidden="true"></span><span>Private &amp; secure</span></li>
+        <li class="trust-item"><span class="trust-dot" aria-hidden="true"></span><span>Community-first</span></li>
+        <li class="trust-item"><span class="trust-dot" aria-hidden="true"></span><span>No ads. No sales.</span></li>
+      </ul>
+    </section>
+
+    <section class="form-card" aria-labelledby="form-title">
+      <div class="form-card-header">
+        <p class="eyebrow">// Contribution Details</p>
+        <h2 id="form-title">Record your contribution</h2>
+        <p class="form-card-copy">Fill in your details and we'll securely log them to our contribution sheet.</p>
+      </div>
+
+      <form id="contribution-form" novalidate autocomplete="on">
+        <div class="field">
+          <label for="name">Full name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required minlength="2" maxlength="80" pattern="[A-Za-zÀ-ÖØ-öø-ÿ'’. -]{2,80}" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-describedby="name-error">
+          <p class="field-error" id="name-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-describedby="email-error">
+          <p class="field-error" id="email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">WhatsApp number <span class="optional">(optional)</span></label>
+          <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" maxlength="20" enterkeyhint="next" aria-describedby="whatsapp-hint whatsapp-error">
+          <p class="field-hint" id="whatsapp-hint">If you'd like us to reach you on WhatsApp.</p>
+          <p class="field-error" id="whatsapp-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="amount">Payment made <span class="req">*</span></label>
+          <input type="text" id="amount" name="amount" inputmode="decimal" placeholder="₹500" required maxlength="20" enterkeyhint="done" autocomplete="off" aria-describedby="amount-hint amount-error">
+          <p class="field-hint" id="amount-hint">Enter the amount you contributed (e.g., ₹500).</p>
+          <p class="field-error" id="amount-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Honeypots for basic bot protection -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="url" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <span class="btn-text">Submit details</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </button>
+
+        <p class="form-note"><span class="lock-icon" aria-hidden="true">&#128274;</span> Your details are recorded only for contribution tracking and community communication. Never sold or shared.</p>
+      </form>
+
+      <div class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <div class="status-icon" id="status-icon"></div>
+        <h3 id="status-title"></h3>
+        <p id="status-message"></p>
+        <button type="button" class="reset-btn" id="reset-btn" hidden>Submit another response</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 <a href="https://alfadev.in">Alfadev</a>. Crafted with obsession.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
